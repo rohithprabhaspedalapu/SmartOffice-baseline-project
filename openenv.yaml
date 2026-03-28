@@ -1,0 +1,35 @@
+name: SmartOfficeEnergyEnv
+description: >
+  Environment simulating energy management in office buildings.
+  Agent controls HVAC, lighting, and appliances to minimize energy cost
+  while maintaining comfort and productivity.
+
+version: 1.0
+
+observation_space:
+  temperature: float
+  humidity: float
+  occupancy: int
+  light_level: float
+  energy_usage: float
+
+action_space:
+  set_temperature: float
+  set_lighting: float
+  toggle_appliance: bool
+
+reward_function: >
+  Reward balances energy efficiency and comfort.
+  Partial progress signals: small rewards for incremental improvements,
+  penalties for discomfort or excessive energy use.
+
+tasks:
+  - id: easy
+    description: Maintain comfort for 1 room with fixed occupancy.
+    grader: Comfort score (0.0–1.0)
+  - id: medium
+    description: Manage multiple rooms with varying occupancy.
+    grader: Weighted comfort + energy efficiency score (0.0–1.0)
+  - id: hard
+    description: Optimize whole building across time horizon with dynamic occupancy.
+    grader: Multi-objective score (comfort, cost, sustainability) (0.0–1.0)
